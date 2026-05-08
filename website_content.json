@@ -1,0 +1,105 @@
+{
+  "company": {
+    "name": "Varsha Agro Mach",
+    "tagline": "Modern Solutions for Traditional Farming",
+    "logo": "/logo.png",
+    "stats": [
+      { "label": "Dealers", "value": "60+" },
+      { "label": "States Covered", "value": "8" },
+      { "label": "Years Experience", "value": "10+" }
+    ],
+    "headOffice": {
+      "address": "No:1976-1, Iyer Hospital Road, Singanallur Post, Coimbatore, Tamilnadu - 641005",
+      "phone": "+91 422 2317456",
+      "mobile": "+91 93819 36356",
+      "email": "sales@varshaagromach.com",
+      "hours": "Mon-Sat: 09:00 AM - 07:00 PM"
+    },
+    "social": {
+      "facebook": "#",
+      "instagram": "#",
+      "linkedin": "#"
+    }
+  },
+  "navigation": [
+    { "label": "Home", "path": "/" },
+    { "label": "About", "path": "/about" },
+    { 
+      "label": "Products", 
+      "path": "/products",
+      "children": [
+        { "label": "Power Weeder", "path": "/products/power-weeder" },
+        { "label": "Sprayers", "path": "/products/sprayers" },
+        { "label": "Brush Cutter", "path": "/products/brush-cutter" },
+        { "label": "Water Pumps", "path": "/products/water-pumps" },
+        { "label": "Earth Auger", "path": "/products/earth-auger" }
+      ]
+    },
+    { "label": "Dealers", "path": "/dealers" },
+    { "label": "Service", "path": "/service" },
+    { "label": "Contact", "path": "/contact" }
+  ],
+  "hero": {
+    "slides": [
+      {
+        "title": "Revolutionizing Indian Agriculture",
+        "subtitle": "High-performance power weeders designed for every soil type.",
+        "image": "https://images.unsplash.com/photo-1500382017468-9049fee74a62?q=80&w=2000&auto=format&fit=crop",
+        "cta": "Explore Products"
+      },
+      {
+        "title": "Precision Spraying Technology",
+        "subtitle": "Efficiency meets durability with our range of power sprayers.",
+        "image": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?q=80&w=2000&auto=format&fit=crop",
+        "cta": "View Collection"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "power-weeder",
+      "name": "Power Weeder",
+      "category": "Cultivation",
+      "description": "Heavy-duty weeding solutions for large-scale farming. Features include adjustable handles and multiple blade options.",
+      "image": "https://images.unsplash.com/photo-1594488651083-023b93be82a1?q=80&w=800&auto=format&fit=crop",
+      "models": ["7HP Petrol", "9HP Diesel", "12HP Diesel"]
+    },
+    {
+      "id": "sprayers",
+      "name": "Power Sprayer",
+      "category": "Protection",
+      "description": "Advanced pest control and nutrient delivery systems. High pressure and high discharge options available.",
+      "image": "https://images.unsplash.com/photo-1589923188900-85dae523342b?q=80&w=800&auto=format&fit=crop",
+      "models": ["Battery Operated", "2-Stroke Petrol", "4-Stroke Portable"]
+    },
+    {
+      "id": "brush-cutter",
+      "name": "Brush Cutter",
+      "category": "Maintenance",
+      "description": "Versatile tools for clearing grass, weeds, and small bushes with ease.",
+      "image": "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?q=80&w=800&auto=format&fit=crop",
+      "models": ["2-Stroke 35cc", "4-Stroke 50cc"]
+    },
+    {
+      "id": "water-pumps",
+      "name": "Water Pump",
+      "category": "Irrigation",
+      "description": "High-efficiency water pumps for irrigation and farm management.",
+      "image": "https://images.unsplash.com/photo-1592833159155-c62df1b65634?q=80&w=800&auto=format&fit=crop",
+      "models": ["2-Inch Petrol", "3-Inch Diesel"]
+    },
+    {
+      "id": "earth-auger",
+      "name": "Earth Auger",
+      "category": "Drilling",
+      "description": "Powerful earth augers for fencing, plantation, and construction needs.",
+      "image": "https://images.unsplash.com/photo-1581094288338-2314dddb7ecb?q=80&w=800&auto=format&fit=crop",
+      "models": ["52cc Single Man", "68cc Double Man"]
+    }
+  ],
+  "dealerNetwork": {
+    "count": "60+",
+    "states": ["Tamil Nadu", "Karnataka", "Maharashtra", "Andhra Pradesh", "Telangana", "Kerala", "Gujarat", "Rajasthan"],
+    "partners": ["Kovai Classic Industries", "Venus Corporation", "Varshaa Associates", "Kavungal Agro Tech Pvt Ltd"]
+  }
+}
