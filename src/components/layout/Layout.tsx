@@ -1,39 +1,33 @@
-import React from "react";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { Suspense, lazy } from 'react'
+import { Outlet } from 'react-router-dom'
+import { useEnquiry } from '@/features/enquiry/useEnquiry'
+import { useWasOpen } from '@/hooks/useWasOpen'
+import { Footer } from './Footer'
+import { Header } from './Header'
+import { SmoothScroll } from './SmoothScroll'
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
+const EnquiryPanel = lazy(() => import('@/features/enquiry/EnquiryPanel'))
 
-const Layout: React.FC<LayoutProps> = ({ children }) => {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
-
+export function Layout() {
+  const { isOpen } = useEnquiry()
+  const wasOpened = useWasOpen(isOpen)
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-primary z-[60] origin-left"
-        style={{ scaleX }}
-      />
-      <Navbar />
-      <motion.main 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 20 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="flex-1"
-      >
-        {children}
-      </motion.main>
+    <SmoothScroll>
+      <a href="#main" className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-full bg-ink px-5 py-3 font-semibold text-paper focus:translate-y-0">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Suspense fallback={<div className="min-h-svh" />}>
+          <Outlet />
+        </Suspense>
+      </main>
       <Footer />
-    </div>
-  );
-};
-
-export default Layout;
+      {wasOpened && (
+        <Suspense fallback={null}>
+          <EnquiryPanel />
+        </Suspense>
+      )}
+    </SmoothScroll>
+  )
+}

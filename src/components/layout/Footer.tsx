@@ -1,104 +1,73 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
-import content from "@/../website_content.json";
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import type { MotionValue } from 'motion/react'
+import { Link } from 'react-router-dom'
+import coconut from '@/assets/crops/coconut.webp'
+import maize from '@/assets/crops/maize.webp'
+import sunflower from '@/assets/crops/sunflower.webp'
+import tomato from '@/assets/crops/tomato.webp'
+import { farmPages, shopPages } from '@/data/navigation'
+import { site } from '@/data/site'
+import { Logo } from './Logo'
 
-const Footer = () => {
+const harvest = [
+  { image: sunflower, rise: 60, turn: -14 },
+  { image: maize, rise: 95, turn: 9 },
+  { image: tomato, rise: 75, turn: -10 },
+  { image: coconut, rise: 110, turn: 16 },
+]
+
+const linkClass = 'inline-flex min-h-8 items-center decoration-2 underline-offset-4 hover:underline'
+
+function LinkList({ title, links }: { title: string; links: readonly { to: string; label: string }[] }) {
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-white/5">
-      <div className="container mx-auto px-4 py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          {/* Company Bio */}
-          <div className="space-y-6">
-            <Link to="/" className="flex items-center space-x-2 group">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-black text-xs">V</div>
-              <span className="text-xl font-black tracking-tighter text-white">
-                VARSHA<span className="text-primary">AGRO</span>
-              </span>
+    <nav aria-label={title}>
+      <h2 className="pb-2 font-bold">{title}</h2>
+      <ul className="grid gap-1">
+        {links.map((l) => (
+          <li key={l.to}>
+            <Link to={l.to} className={linkClass}>
+              {l.label}
             </Link>
-            <p className="text-sm leading-relaxed text-slate-500">
-              Transforming Indian agriculture through precision engineering and farmer-centric innovation since 2014. 
-              Our machines are built to endure and perform.
-            </p>
-            <div className="flex space-x-4">
-              {content.company.social?.facebook && (
-                <Link to={content.company.social.facebook} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
-                  <Facebook size={18} />
-                </Link>
-              )}
-              {content.company.social?.instagram && (
-                <Link to={content.company.social.instagram} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
-                  <Instagram size={18} />
-                </Link>
-              )}
-              {content.company.social?.linkedin && (
-                <Link to={content.company.social.linkedin} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
-                  <Linkedin size={18} />
-                </Link>
-              )}
-            </div>
-          </div>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
 
-          {/* Quick Links */}
-          <div className="lg:pl-8">
-            <h3 className="mb-6 text-xs font-black uppercase tracking-[0.2em] text-white">Navigation</h3>
-            <ul className="space-y-3 text-sm">
-              {content.navigation.map((item) => (
-                <li key={item.label}>
-                  <Link to={item.path} className="hover:text-primary transition-colors flex items-center group">
-                    <span className="w-0 group-hover:w-2 h-[1px] bg-primary transition-all mr-0 group-hover:mr-2"></span>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+function RisingCrop({ crop, progress }: { crop: (typeof harvest)[number]; progress: MotionValue<number> }) {
+  const isStill = useReducedMotion()
+  const y = useTransform(progress, [0, 1], isStill ? ['46%', '46%'] : [`${crop.rise + 40}%`, '46%'])
+  const rotate = useTransform(progress, [0, 1], isStill ? [0, 0] : [crop.turn * 2, crop.turn * 0.4])
+  return <motion.img src={crop.image} alt="" loading="lazy" width={1000} height={1000} style={{ y, rotate }} className="h-auto w-1/4 max-w-24 md:max-w-36" />
+}
 
-          {/* Products */}
-          <div>
-            <h3 className="mb-6 text-xs font-black uppercase tracking-[0.2em] text-white">Key Products</h3>
-            <ul className="space-y-3 text-sm">
-              {content.products.map((product) => (
-                <li key={product.id}>
-                  <Link to={`/products/${product.id}`} className="hover:text-primary transition-colors flex items-center group">
-                    <span className="w-0 group-hover:w-2 h-[1px] bg-primary transition-all mr-0 group-hover:mr-2"></span>
-                    {product.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="mb-6 text-xs font-black uppercase tracking-[0.2em] text-white">Get in Touch</h3>
-            <ul className="space-y-4 text-sm">
-              <li className="flex items-start space-x-3 group">
-                <MapPin size={18} className="text-primary shrink-0 transition-transform group-hover:scale-110" />
-                <span className="text-slate-500 group-hover:text-slate-300 transition-colors">{content.company.headOffice.address}</span>
-              </li>
-              <li className="flex items-center space-x-3 group">
-                <Phone size={18} className="text-primary shrink-0 transition-transform group-hover:scale-110" />
-                <span className="text-slate-500 group-hover:text-slate-300 transition-colors">{content.company.headOffice.phone}</span>
-              </li>
-              <li className="flex items-center space-x-3 group">
-                <Mail size={18} className="text-primary shrink-0 transition-transform group-hover:scale-110" />
-                <span className="text-slate-500 group-hover:text-slate-300 transition-colors">{content.company.headOffice.email}</span>
-              </li>
-            </ul>
-          </div>
+export function Footer() {
+  const root = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: root, offset: ['start end', 'end end'] })
+  return (
+    <footer ref={root} className="relative overflow-clip bg-pink">
+      <div className="shell grid grid-cols-2 gap-x-6 gap-y-10 pt-16 pb-10 md:gap-x-10 md:pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,2fr)_minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="col-span-2 grid content-start gap-3 lg:col-span-1">
+          <p className="text-3xl"><Logo /></p>
+          <p className="max-w-[30ch] text-lead">{site.promise}</p>
         </div>
-
-        <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold uppercase tracking-widest text-slate-600">
-          <p>© {new Date().getFullYear()} {content.company.name}. Excellence in Engineering.</p>
-          <div className="flex gap-6">
-             <Link to="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-             <Link to="#" className="hover:text-white transition-colors">Terms of Service</Link>
-          </div>
-        </div>
+        <LinkList title="For farmers" links={farmPages} />
+        <LinkList title="Shop and plan" links={shopPages} />
+        <address className="col-span-2 not-italic lg:col-span-1">
+          <h2 className="pb-2 font-bold">Contact</h2>
+          <a href={`mailto:${site.email}`} className={linkClass}>{site.email}</a>
+          <span className="block max-w-[24ch] py-1">{site.address}</span>
+          <span className="block py-1">{site.hours}</span>
+        </address>
       </div>
+      <div aria-hidden="true" className="shell flex h-24 items-end justify-between overflow-clip md:h-32">
+        {harvest.map((crop) => (
+          <RisingCrop key={crop.image} crop={crop} progress={scrollYProgress} />
+        ))}
+      </div>
+      <p className="relative bg-ink px-4 py-4 text-center text-paper">Demo site. Prices, dealers and contact details are samples.</p>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}
